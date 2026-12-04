@@ -28,7 +28,15 @@ export async function requestLogin(_prev: LoginState, formData: FormData): Promi
     email,
     options: { emailRedirectTo: `${await siteOrigin()}/auth/callback`, shouldCreateUser: true },
   });
-  if (error) return { status: "error", message: `não foi possível enviar o link: ${error.message}` };
+  if (error) {
+    if (error.status === 429 || /rate limit/i.test(error.message)) {
+      return {
+        status: "error",
+        message: "limite de envio de e-mails atingido. confira se o link já chegou (inclusive no spam) ou tente de novo em alguns minutos.",
+      };
+    }
+    return { status: "error", message: `não foi possível enviar o link: ${error.message}` };
+  }
   return { status: "sent", message: `enviamos um link de acesso para ${email}.` };
 }
 
