@@ -11,13 +11,28 @@ export async function GET(request: NextRequest) {
   const supabase = await getServerSupabase();
   if (!supabase) return NextResponse.redirect(`${origin}/pipe`);
 
-  let ok = false;
-  if (code) {
-    ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
-  } else if (tokenHash && type) {
-    ok = !(await supabase.auth.verifyOtp({ token_hash: tokenHash, type })).error;
+  const providerError = searchParams.get("error_description") ?? searchParams.get("error");
+  if (providerError) {
+    const access = /permiss|not allowed|403/i.test(providerError);
+    return NextResponse.redirect(
+      `${origin}/login?erro=${access ? "acesso" : "provedor"}&detalhe=${encodeURIComponent(providerError.slice(0, 200))}`,
+    );
   }
-  if (!ok) return NextResponse.redirect(`${origin}/login?erro=link`);
+
+  let ok = false;
+  let detail = "";
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    ok = !error;
+    detail = error?.message ?? "";
+  } else if (tokenHash && type) {
+    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+    ok = !error;
+    detail = error?.message ?? "";
+  }
+  if (!ok) {
+    return NextResponse.redirect(`${origin}/login?erro=link&detalhe=${encodeURIComponent(detail.slice(0, 200))}`);
+  }
 
   const {
     data: { user },

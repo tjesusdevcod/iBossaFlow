@@ -24,6 +24,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Se o Supabase devolver o login para outra página (ex.: a raiz), encaminha para o callback.
+  const params = request.nextUrl.searchParams;
+  if (
+    !request.nextUrl.pathname.startsWith("/auth/") &&
+    (params.has("code") || params.has("token_hash") || params.has("error_description"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {

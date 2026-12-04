@@ -2,8 +2,8 @@ import { isDemoMode } from "@/lib/supabase/env";
 import { signInWithGoogle } from "./actions";
 import { LoginForm } from "./LoginForm";
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
-  const { erro } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ erro?: string; detalhe?: string }> }) {
+  const { erro, detalhe } = await searchParams;
   const demo = isDemoMode();
   return (
     <main className="mx-auto grid min-h-screen max-w-5xl place-items-center p-4 md:p-8">
@@ -29,7 +29,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {erro === "google" && (
             <p className="border-2 border-ink p-3">não foi possível entrar com o google. tente de novo ou use o link por e-mail.</p>
           )}
-          {erro === "link" && <p className="border-2 border-ink p-3">o link expirou ou é inválido. peça um novo.</p>}
+          {erro === "link" && <p className="border-2 border-ink p-3">o link expirou ou é inválido. tente entrar de novo.</p>}
+          {erro === "provedor" && <p className="border-2 border-ink p-3">o login não foi concluído. tente de novo.</p>}
+          {erro && detalhe && <p className="text-xs text-smoke">detalhe técnico: {detalhe}</p>}
           {demo && (
             <p className="border-2 border-dashed border-ink p-3 text-sm">
               modo demonstração: o banco ainda não está configurado, os dados ficam só neste navegador.
