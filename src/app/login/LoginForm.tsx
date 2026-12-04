@@ -10,7 +10,7 @@ export function LoginForm({ demo }: { demo: boolean }) {
         e-mail
         <input name="email" type="email" required placeholder="voce@bossaflow.com.br" autoComplete="email" />
       </label>
-      <button className="btn justify-between" disabled={pending}>
+      <button className={`btn justify-between ${demo ? "" : "btn-ghost"}`} disabled={pending}>
         {pending ? "enviando..." : demo ? "entrar na demonstração" : "receber link de acesso"} <span>→</span>
       </button>
       {state.message && (

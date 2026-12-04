@@ -33,6 +33,13 @@ Para liberar outro e-mail avulso: adicione em `NEXT_PUBLIC_ALLOWED_EMAILS` (Verc
 4. (Recomendado) Em **Authentication → Hooks**, ative *Before User Created* → *Postgres* → função `public.hook_restrict_signup`.
 5. Em **Project Settings → API**, copie a *Project URL* e a *anon public key*.
 
+### 1b. Login com Google (Workspace)
+1. No [Google Cloud Console](https://console.cloud.google.com/apis/credentials), crie um projeto, configure a *OAuth consent screen* como **External** (para o e-mail @gmail.com também entrar; a restrição de domínio é feita pelo app e pelo banco).
+2. Crie uma credencial **OAuth client ID → Web application** com *Authorized redirect URI* `https://<seu-projeto>.supabase.co/auth/v1/callback`.
+3. No Supabase, em **Authentication → Sign In / Providers → Google**, ative e cole o *Client ID* e o *Client Secret*.
+
+O login por link no e-mail continua disponível. No plano gratuito o Supabase só envia 2 e-mails por hora; para usar mais, configure um SMTP próprio em **Authentication → SMTP Settings**.
+
 ### 2. Vercel
 Em **Settings → Environment Variables** do projeto, cadastre:
 

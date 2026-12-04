@@ -40,6 +40,20 @@ export async function requestLogin(_prev: LoginState, formData: FormData): Promi
   return { status: "sent", message: `enviamos um link de acesso para ${email}.` };
 }
 
+export async function signInWithGoogle() {
+  const supabase = await getServerSupabase();
+  if (!supabase) redirect("/pipe"); // modo demonstração
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${await siteOrigin()}/auth/callback`,
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) redirect("/login?erro=google");
+  redirect(data.url);
+}
+
 export async function signOut() {
   const supabase = await getServerSupabase();
   if (supabase) await supabase.auth.signOut();
