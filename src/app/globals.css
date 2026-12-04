@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #d0d0d0;
+  --color-ink: #000000;
+  --color-snow: #ffffff;
+  --color-mist: #ececec;
+  --color-smoke: #6b6b6b;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* títulos em minúsculas, grotesca larga e pesada, como em bossaflow.com.br */
+.display {
+  font-family: var(--font-sans);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: lowercase;
+}
+.display.keep-case {
+  text-transform: none;
+}
+
+.box {
+  background: var(--color-snow);
+  border: 3px solid var(--color-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-snow);
+  font-weight: 700;
+  font-stretch: 112%;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--color-snow);
+  color: var(--color-ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: var(--color-snow);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  background: var(--color-ink);
+  color: var(--color-snow);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  border: 2px solid var(--color-ink);
+  background: var(--color-snow);
+  padding: 0.55rem 0.7rem;
+  font-weight: 400;
+  font-size: 0.95rem;
+  outline: none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.kanban-col[data-over="true"] {
+  background: var(--color-mist);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-snow);
+}
