@@ -29,3 +29,18 @@ describe("isAllowedEmail", () => {
     expect(isAllowedEmail("sj.thiago@mail.com")).toBe(false);
   });
 });
+
+import { isSecretKey } from "@/lib/supabase/env";
+
+describe("isSecretKey", () => {
+  const jwt = (role: string) =>
+    `eyJhbGciOiJIUzI1NiJ9.${Buffer.from(JSON.stringify({ role })).toString("base64url")}.sig`;
+  it("detecta chaves secretas", () => {
+    expect(isSecretKey("sb_secret_abc")).toBe(true);
+    expect(isSecretKey(jwt("service_role"))).toBe(true);
+  });
+  it("aceita chaves públicas", () => {
+    expect(isSecretKey("sb_publishable_abc")).toBe(false);
+    expect(isSecretKey(jwt("anon"))).toBe(false);
+  });
+});
