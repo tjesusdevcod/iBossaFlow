@@ -17,6 +17,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next(); // modo demonstração
   }
 
+  if (request.nextUrl.pathname === "/configurar") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(env.url, env.anonKey, {
     cookies: {
